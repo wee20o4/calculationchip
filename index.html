@@ -1,0 +1,32 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tập tính chip</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<main>
+<header><button id="next">Đề mới</button><span id="level"></span><button id="open">Cài đặt</button></header>
+<section class="ask"><h1 id="title"></h1><div id="bet" class="row"></div></section>
+<section class="table"><div id="board" class="row"></div>
+<div class="side"><button id="submit" class="primary">Nộp bài</button><button id="clear">Xoá tất cả</button></div></section>
+<p id="msg" aria-live="polite"></p>
+<div id="float"></div>
+</main>
+<dialog id="quick"></dialog>
+<dialog id="settings">
+<h2>Cài đặt</h2>
+<label>Loại tiền<select id="currency"><option value="VND">Tiền Việt Nam</option><option value="USD">Tiền đô Mỹ</option></select></label>
+<label>Độ khó<select id="difficulty"></select></label>
+<label class="chk"><input type="checkbox" id="random">Độ khó ngẫu nhiên</label>
+<fieldset><legend>Side bet</legend><div id="sides" class="grid"></div></fieldset>
+<fieldset><legend>Bảo hiểm</legend><label class="chk"><input type="checkbox" id="insOn">Bật đề bảo hiểm</label><div id="ins" class="grid"></div></fieldset>
+<fieldset id="taxBox"><legend>Thuế 5% (chỉ tiền đô)</legend><label class="chk"><input type="checkbox" id="tax">Bật đề tính thuế</label></fieldset>
+<div class="actions"><button id="cancel">Đóng</button><button id="save" class="primary">Lưu cài đặt</button></div>
+</dialog>
+<script src="js/generator/chip-data.js"></script>
+<script src="js/generator/difficulty-config.js"></script>
+<script src="js/generator/question-generator.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/chip-view.js"></script>
+<script src="js/app.js"></script>
+</body></html>
