@@ -28,3 +28,5 @@ input{width:20px;height:20px;accent-color:#d8b465}
 fieldset{border:1px solid #35524a;border-radius:12px;margin:0 0 10px}
 fieldset:disabled{opacity:.4}
 .grid{display:grid;grid-template-columns:1fr 1fr;font-size:14px}
+#next.low{margin:auto auto 0;min-width:200px;font-weight:800}
+#next.low+#float{margin-top:0}

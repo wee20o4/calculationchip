@@ -16,14 +16,14 @@ function makeCounts(values, cfg) {
   return counts;
 }
 
-function generateQuestion(currency, level, accept = () => true) {
-  const cfg = LEVELS[level-1], values = CHIPS[currency].map(c => c[0]);
+// values: mệnh giá được phép (nhỏ -> lớn); cfg: cấu hình độ khó
+function generateQuestion(currency, level, accept, values, cfg = LEVELS[level-1]) {
   for (let i=0; i<2000; i++) {
     const counts = makeCounts(values, cfg), ns = Object.values(counts);
     const total = sumChips(counts), key = currency + JSON.stringify(counts);
     if (i<500 && ns.length>1 && level>2 && ns.every(n => n===ns[0])) continue;
     if (i<50 && cfg.odd && ns.filter(n => n%2).length*2 < ns.length) continue;
-    if (recent.includes(key) || !accept(total)) continue;
+    if ((i<1000 && recent.includes(key)) || !accept(total)) continue;
     recent.push(key); if (recent.length>15) recent.shift();
     return {id:Date.now(), currency, level, denominations:Object.keys(counts).map(Number), counts,
       chipCount:ns.reduce((a,b) => a+b, 0), total};
